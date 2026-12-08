@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Library · Milsim Doctrine Bundle</title>
+<meta name="description" content="Training guides, instructor handbooks, qualification guides and drill videos for Arma Reforger milsim units.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Saira+Stencil+One&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <a class="brand-name" href="#">TRAINING LIBRARY</a>
+      <span class="mono dim" id="counts"></span>
+    </div>
+    <nav class="mono">
+      <a href="#stacks">STACKS</a>
+      <a href="#reference">REFERENCE</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="player" id="player" aria-live="polite">
+    <div class="screen" id="screen"></div>
+    <div class="detail">
+      <div class="mono rust" id="eyebrow"></div>
+      <div class="big-row"><span class="big" id="big"></span><span class="mono" id="topic-code"></span></div>
+      <h1 id="topic-title"></h1>
+      <div class="volume" role="group" aria-label="In this volume">
+        <span class="mono small dim2">IN THIS VOLUME</span>
+        <div id="opts"></div>
+      </div>
+      <div class="actions" id="actions"></div>
+    </div>
+  </section>
+
+  <div class="filters" id="stacks">
+    <span class="mono small">SHOW</span>
+    <button type="button" class="filter" data-show="all"><span class="swatch" style="background:#F4EDDC"></span>ALL LESSONS</button>
+    <button type="button" class="filter" data-show="video"><span class="swatch" style="background:#8E3A1C"></span>LESSONS WITH VIDEOS</button>
+    <button type="button" class="filter" data-show="qg"><span class="swatch" style="background:#1E1C17"></span>QUALIFICATIONS</button>
+  </div>
+
+  <div id="shelves"></div>
+
+  <section class="reference" id="reference" aria-label="Reference">
+    <div class="shelf-head"><span class="shelf-name">REFERENCE</span><span class="rule"></span></div>
+    <div class="ref-list" id="ref-list"></div>
+  </section>
+
+  <section class="about" id="about">
+    <p>Each spine is one lesson. Open it to watch its videos or read its training guide and instructor handbook. A cream band marks a lesson with videos, black spines are qualification guides, and thicker spines are longer guides.</p>
+    <p class="mono small dim2">Unofficial community training material for Arma Reforger. Not affiliated with or endorsed by Bohemia Interactive or the U.S. Army. The sources for every lesson are listed in the Master Appendix.</p>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

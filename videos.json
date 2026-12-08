@@ -1,0 +1,18 @@
+[
+  {"n": "01", "code": "BD 1", "title": "React to Direct Fire Contact", "lessons": ["IN-TG-03"], "file": "Training Videos/01 Battle Drill 1 - React to Direct Fire Contact/Battle Drill 1 - React to Direct Fire Contact.mp4", "youtube": ""},
+  {"n": "02", "code": "BD 2", "title": "Conduct a Squad Assault", "lessons": ["IN-TG-03"], "file": "Training Videos/02 Battle Drill 2 - Conduct a Squad Assault/Battle Drill 2 - Conduct a Squad Assault.mp4", "youtube": ""},
+  {"n": "03", "code": "BD 3", "title": "Break Contact", "lessons": ["IN-TG-04"], "file": "Training Videos/03 Battle Drill 3 - Break Contact/Battle Drill 3 - Break Contact.mp4", "youtube": ""},
+  {"n": "04", "code": "BD 4", "title": "React to Ambush", "lessons": ["IN-TG-04"], "file": "Training Videos/04 Battle Drill 4 - React to Ambush/Battle Drill 4 - React to Ambush.mp4", "youtube": ""},
+  {"n": "05", "code": "BD 6", "title": "Enter and Clear a Room", "lessons": ["IN-TG-05"], "file": "Training Videos/05 Battle Drill 6 - Enter and Clear a Room/Battle Drill 6 - Enter and Clear a Room.mp4", "youtube": ""},
+  {"n": "06", "code": "BD 9", "title": "React to Indirect Fire", "lessons": ["IN-TG-05"], "file": "Training Videos/06 Battle Drill 9 - React to Indirect Fire/Battle Drill 9 - React to Indirect Fire.mp4", "youtube": ""},
+  {"n": "07", "code": "PLT", "title": "React to Contact and Platoon Assault", "lessons": ["IN-TG-06"], "file": "Training Videos/07 Platoon - React to Contact and Platoon Assault/Platoon - React to Contact and Platoon Assault.mp4", "youtube": ""},
+  {"n": "08", "code": "PLT", "title": "Break Contact and React to Ambush", "lessons": ["IN-TG-07"], "file": "Training Videos/08 Platoon - Break Contact and React to Ambush/Platoon - Break Contact and React to Ambush.mp4", "youtube": ""},
+  {"n": "09", "code": "MTD", "title": "React to Direct Fire Contact", "lessons": ["AR-TG-03"], "file": "Training Videos/09 Mounted - React to Direct Fire Contact/Mounted - React to Direct Fire Contact.mp4", "youtube": ""},
+  {"n": "10", "code": "MTD", "title": "Break Contact", "lessons": ["AR-TG-03"], "file": "Training Videos/10 Mounted - Break Contact/Mounted - Break Contact.mp4", "youtube": ""},
+  {"n": "11", "code": "MTD", "title": "React to Indirect Fire and Air Attack", "lessons": ["AR-TG-04"], "file": "Training Videos/11 Mounted - React to Indirect Fire and Air Attack/Mounted - React to Indirect Fire and Air Attack.mp4", "youtube": ""},
+  {"n": "12", "code": "CVY", "title": "React to Ambush and Forced Stops", "lessons": ["LOG-TG-01"], "file": "Training Videos/12 Convoy - React to Ambush and Forced Stops/Convoy - React to Ambush and Forced Stops.mp4", "youtube": ""},
+  {"n": "13", "code": "UAS", "title": "React to Enemy Unmanned Aircraft", "lessons": ["UAS-TG-01"], "file": "Training Videos/13 React to Enemy Unmanned Aircraft/React to Enemy Unmanned Aircraft.mp4", "youtube": ""},
+  {"n": "14", "code": "AD", "title": "React Drill, Squad on Foot and Convoy", "lessons": ["AD-TG-01"], "file": "Training Videos/14 Air Defense - React Drill, Squad on Foot and Convoy/Air Defense - React Drill, Squad on Foot and Convoy.mp4", "youtube": ""},
+  {"n": "15", "code": "EOD", "title": "React to a Suspected Explosive Hazard", "lessons": ["EOD-TG-01"], "file": "Training Videos/15 React to a Suspected Explosive Hazard/React to a Suspected Explosive Hazard.mp4", "youtube": ""},
+  {"n": "16", "code": "MGMP", "title": "Plan the Mission, Draw the Map", "lessons": ["MGMP-TG-01", "MGMP-TG-02"], "poster": 12, "file": "20 Map Graphics and Mission Planning/Video/Plan the Mission, Draw the Map.mp4", "youtube": ""}
+]
