@@ -172,3 +172,135 @@
   renderReference();
   render();
 })();
+
+/* Search: lessons, videos and every chapter and section heading of the guides, plus the words in each section's text.
+   Every word typed must match the start of a word in the entry, so "amb" finds AMBUSH and "in tg 3" finds IN TG 03. */
+(function () {
+  'use strict';
+  var L = window.LIBRARY, S = L.sections || [];
+  var KIND = { TG: 'TRAINING GUIDE', IH: 'INSTRUCTOR HANDBOOK', QG: 'QUALIFICATION GUIDE', IHQG: 'INSTRUCTOR HANDBOOK' };
+  var CAP = { lesson: 6, video: 6, section: 8 };
+  var NAME = { lesson: 'LESSONS', video: 'VIDEOS', section: 'IN THE GUIDES' };
+  var box = document.getElementById('q'), panel = document.getElementById('results');
+  var hits = [], sel = -1;
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function words(s) {
+    return String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean)
+      .map(function (w) { return /^\d+$/.test(w) ? String(parseInt(w, 10)) : w; });
+  }
+
+  // Lesson of each doc (a TG and its IH share one spine).
+  var lessonOf = {};
+  L.topics.forEach(function (t) { t.docs.forEach(function (d) { lessonOf[d] = t; }); });
+  var all = [];
+  L.topics.forEach(function (t) {
+    var c = L.courses[t.course];
+    var vids = L.videos.filter(function (v) { return v.lessons.indexOf(t.id) >= 0; }).length;
+    all.push({ type: 'lesson', title: t.title, code: c.code + ' ' + t.kind + ' ' + t.n, sub: c.name + (vids ? ' · ' + vids + (vids > 1 ? ' videos' : ' video') : ''),
+      href: '#' + t.id, text: words(c.code + ' ' + t.kind + ' ' + t.n + ' ' + t.title + ' ' + c.name), rank: 3 });
+  });
+  L.videos.forEach(function (v) {
+    var t = L.topics.filter(function (x) { return x.id === v.lessons[0]; })[0];
+    all.push({ type: 'video', title: v.title, code: 'VIDEO ' + v.n, sub: v.code + ' · ' + v.len + (v.youtube ? '' : ' · coming soon'),
+      href: '#' + v.lessons[0] + '/v' + v.n, text: words(v.code + ' ' + v.title + ' video ' + v.n + (t ? ' ' + t.title : '')), rank: 2 });
+  });
+  S.forEach(function (s, si) {
+    var d = L.docs[s[0]], t = lessonOf[s[0]];
+    if (!d) return;
+    all.push({ type: 'section', si: si, title: s[1].replace(/^(Chapter \d+|Section [IVX]+) - /, ''), code: d.code + ' · p. ' + s[2],
+      sub: (t ? t.title : d.title) + ' · ' + KIND[d.kind].toLowerCase(), href: d.file + '#page=' + s[2], pdf: true,
+      text: words(s[1] + ' ' + d.code), rank: (d.kind === 'TG' ? 1.2 : d.kind === 'QG' ? 1.1 : 1) - (/Training Progression|^Lesson \d/.test(s[1]) ? 0.6 : 0) });   // summaries repeat every term: rank them last
+  });
+
+  // Words of each section's text, loaded the first time the box is used (about 230 KB compressed).
+  var body = null;
+  function loadBody() {
+    if (body || document.getElementById('words-js')) return;
+    var sc = document.createElement('script');
+    sc.id = 'words-js'; sc.src = L.words;
+    sc.onload = function () { body = (window.SECTION_WORDS || []).map(function (w) { return ' ' + w; }); if (box.value.trim()) run(); };
+    document.head.appendChild(sc);
+  }
+
+  function score(e, q) {
+    var s = 0, inBody = false;
+    for (var i = 0; i < q.length; i++) {
+      var best = 0;
+      for (var j = 0; j < e.text.length; j++) {
+        if (e.text[j] === q[i]) { best = 3; break; }
+        if (e.text[j].indexOf(q[i]) === 0) best = 2;
+      }
+      if (!best && body && body[e.si] && q[i].length > 2 && body[e.si].indexOf(' ' + q[i]) >= 0) { best = 0.5; inBody = true; }
+      if (!best) return 0;
+      s += best;
+    }
+    e.inBody = inBody;
+    return s + e.rank;
+  }
+
+  function mark(s, q) {
+    return esc(s).replace(/[A-Za-z0-9]+/g, function (w) {
+      var lw = /^\d+$/.test(w) ? String(parseInt(w, 10)) : w.toLowerCase();
+      for (var i = 0; i < q.length; i++) if (lw.indexOf(q[i]) === 0) return '<mark>' + w + '</mark>';
+      return w;
+    });
+  }
+
+  function run() {
+    var q = words(box.value);
+    hits = []; sel = -1;
+    if (!q.length) { panel.hidden = true; return; }
+    var found = all.map(function (e) { return { e: e, s: score(e, q) }; }).filter(function (x) { return x.s; })
+      .sort(function (a, b) { return b.s - a.s; });
+    var html = '', total = found.length;
+    ['lesson', 'video', 'section'].forEach(function (type) {
+      var g = found.filter(function (x) { return x.e.type === type; });
+      if (!g.length) return;
+      html += '<div class="r-group mono small">' + NAME[type] + ' <span class="dim2">' + g.length + '</span></div>';
+      g.slice(0, CAP[type]).forEach(function (x) {
+        var e = x.e;
+        hits.push(e);
+        html += '<a class="r r-' + type + '" href="' + esc(e.href) + '"' + (e.pdf ? ' target="_blank" rel="noopener"' : '') +
+          ' data-i="' + (hits.length - 1) + '"><span class="r-code mono">' + esc(e.code) + '</span><span class="r-title">' +
+          mark(e.title, q) + '</span><span class="r-sub">' + esc(e.sub) + (e.inBody ? ' · named in the text' : '') + (e.pdf ? ' · opens the PDF at this page' : '') + '</span></a>';
+      });
+      if (g.length > CAP[type]) html += '<div class="r-more mono small dim2">+ ' + (g.length - CAP[type]) + ' more; add a word to narrow it</div>';
+    });
+    panel.innerHTML = total ? html : '<div class="r-none">Nothing matches "' + esc(box.value.trim()) + '". Try fewer or shorter words.</div>';
+    panel.hidden = false;
+  }
+
+  function pick(i) {
+    Array.prototype.forEach.call(panel.querySelectorAll('.r'), function (a) { a.classList.toggle('sel', +a.getAttribute('data-i') === i); });
+    sel = i;
+    var a = panel.querySelector('.r.sel');
+    if (a) a.scrollIntoView({ block: 'nearest' });
+  }
+  function go(e) {
+    panel.hidden = true;
+    if (e.pdf) { window.open(e.href, '_blank', 'noopener'); return; }
+    location.hash = e.href;
+    document.getElementById('player').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    box.blur();
+  }
+
+  box.addEventListener('input', run);
+  box.addEventListener('focus', function () { loadBody(); if (box.value.trim()) run(); });
+  box.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowDown') { ev.preventDefault(); pick(Math.min(sel + 1, hits.length - 1)); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); pick(Math.max(sel - 1, 0)); }
+    else if (ev.key === 'Enter' && hits.length) { ev.preventDefault(); go(hits[sel < 0 ? 0 : sel]); }
+    else if (ev.key === 'Escape') { panel.hidden = true; box.blur(); }
+  });
+  panel.addEventListener('click', function (ev) {
+    var a = ev.target.closest('.r');
+    if (!a) return;
+    var e = hits[+a.getAttribute('data-i')];
+    if (!e.pdf) { ev.preventDefault(); go(e); } else panel.hidden = true;
+  });
+  document.addEventListener('click', function (ev) { if (!ev.target.closest('.search')) panel.hidden = true; });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === '/' && document.activeElement !== box && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { ev.preventDefault(); box.focus(); box.select(); }
+  });
+})();

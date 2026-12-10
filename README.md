@@ -8,7 +8,7 @@ qualification guides, shelved by course.
 | `index.html`, `site.css`, `site.js` | The page. No framework and no build step in the browser. |
 | `videos.json` | The videos, the lessons each belongs to, and their YouTube IDs. Edit this by hand. |
 | `build.py` | Copies the PDFs into `pdf/`, grabs a poster frame for each video into `img/`, and writes `data.js`. |
-| `pdf/`, `img/`, `data.js` | Made by `build.py`. Do not edit them. |
+| `pdf/`, `img/`, `data.js`, `words.js` | Made by `build.py`. Do not edit them. `words.js` holds the words of every guide section for the search and loads the first time someone clicks into the search box. |
 
 ## Update the site
 
@@ -34,3 +34,9 @@ Then open http://localhost:8765.
 
 A link to one lesson is the page address with its spine, such as `#IN-TG-03`, or one item in it, such as
 `#IN-TG-03/v02` or `#IN-TG-03/IN-IH-03`.
+
+## Search
+
+The FIND box at the top searches lesson codes and titles, video titles, every chapter and section heading of the guides
+and handbooks (from the PDF bookmarks), and the words in each section's text. A lesson or video opens in the player;
+a section opens its PDF at that page. `build.py` rebuilds the search with everything else.
